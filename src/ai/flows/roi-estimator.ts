@@ -47,6 +47,7 @@ export async function roiEstimator(input: ROIEstimatorInput): Promise<ROIEstimat
 
 const roiEstimatorPrompt = ai.definePrompt({
   name: 'roiEstimatorPrompt',
+  model: 'googleai/gemini-1.5-flash-latest', // Explicitly use a newer Gemini model
   input: {schema: ROIEstimatorInputSchema},
   output: {schema: ROIEstimatorOutputSchema},
   prompt: `You are an ROI estimation expert. You will take the input data provided by the user and calculate expected cost savings, ROI percentage, and efficiency improvements with nexOS.
@@ -55,7 +56,8 @@ const roiEstimatorPrompt = ai.definePrompt({
   Current Software Costs: {{{currentSoftwareCosts}}}
   Estimated Efficiency Gain: {{{estimatedEfficiencyGain}}}
 
-  Based on the input data, calculate the annual savings and ROI percentage.  Also, describe how nexOS improves efficiency, using the estimatedEfficiencyGain as a factor.  Return the results in JSON format.
+  Based on the input data, calculate the annual savings and ROI percentage. Also, describe how nexOS improves efficiency, using the estimatedEfficiencyGain as a factor.
+  Your output MUST be a JSON object matching the defined output schema.
 `,
 });
 
