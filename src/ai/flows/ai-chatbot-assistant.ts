@@ -49,6 +49,7 @@ export async function aiChatbotAssistant(input: AIChatbotAssistantInput): Promis
 
 const aiChatbotAssistantPrompt = ai.definePrompt({
   name: 'aiChatbotAssistantPrompt',
+  model: 'googleai/gemini-1.5-flash-latest', // Explicitly use a newer Gemini model
   input: {schema: AIChatbotAssistantInputSchema},
   output: {schema: AIChatbotAssistantOutputSchema},
   prompt: `You are a helpful AI assistant on the nexOS landing page. Your goal is to answer questions about nexOS, guide users through the platform's features, and provide personalized recommendations.
@@ -82,3 +83,4 @@ const aiChatbotAssistantFlow = ai.defineFlow(
     return output!;
   }
 );
+
