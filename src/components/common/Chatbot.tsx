@@ -5,13 +5,13 @@ import { useState, useRef, useEffect } from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { aiChatbotAssistant } from '@/ai/flows/ai-chatbot-assistant';
+import { aiChatbotAssistant, type AIChatbotAssistantInput } from '@/ai/flows/ai-chatbot-assistant';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogFooter, DialogClose } from '@/components/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { MessageSquare, Send, Loader2, X, User, Bot } from 'lucide-react';
+import { MessageSquare, Send, Loader2, X, User, Bot, Info } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 
@@ -22,7 +22,7 @@ const chatFormSchema = z.object({
 type ChatFormValues = z.infer<typeof chatFormSchema>;
 
 interface ChatMessage {
-  role: 'user' | 'assistant';
+  role: 'user' | 'assistant' | 'tool_code' | 'tool_response';
   content: string;
 }
 
@@ -49,12 +49,11 @@ const AIChatbotAssistant: FC = () => {
 
   useEffect(() => {
     if (isOpen) {
-      // Initial greeting or message
       if (chatHistory.length === 0) {
-        setChatHistory([{ role: 'assistant', content: "Hello! I'm the nexOS AI Assistant. How can I help you today?" }]);
+        setChatHistory([{ role: 'assistant', content: "Hello! I'm the nexOS AI Assistant. How can I help you today? Feel free to ask about features, pricing, or anything else about nexOS!" }]);
       }
     }
-  }, [isOpen]);
+  }, [isOpen, chatHistory.length]);
   
   useEffect(() => {
     scrollToBottom();
@@ -63,14 +62,20 @@ const AIChatbotAssistant: FC = () => {
   const onSubmit: SubmitHandler<ChatFormValues> = async (data) => {
     setIsLoading(true);
     const userMessage: ChatMessage = { role: 'user', content: data.message };
-    const currentChatHistory = [...chatHistory, userMessage];
-    setChatHistory(currentChatHistory);
+    
+    // Add user message to history for display
+    setChatHistory(prev => [...prev, userMessage]);
     form.reset();
+
+    // Prepare history for the AI (filter out non-essential tool messages for the AI's context window if needed, though Genkit handles this)
+    const aiInputHistory: AIChatbotAssistantInput['chatHistory'] = chatHistory.filter(msg => msg.role !== 'tool_code' && msg.role !== 'tool_response') as any;
+
 
     try {
       const response = await aiChatbotAssistant({
         message: data.message,
-        chatHistory: chatHistory, 
+        // Pass the current full history including the new user message
+        chatHistory: [...aiInputHistory, userMessage],
       });
       const assistantMessage: ChatMessage = { role: 'assistant', content: response.response };
       setChatHistory(prev => [...prev, assistantMessage]);
@@ -114,29 +119,35 @@ const AIChatbotAssistant: FC = () => {
           
           <ScrollArea className="flex-grow p-6" ref={scrollAreaRef}>
             <div className="space-y-4">
-            {chatHistory.map((msg, index) => (
-              <div
-                key={index}
-                className={cn(
-                  "flex items-end gap-2",
-                  msg.role === 'user' ? "justify-end" : "justify-start"
-                )}
-              >
-                {msg.role === 'assistant' && <Bot className="h-6 w-6 text-primary shrink-0 mb-1" />}
+            {chatHistory.map((msg, index) => {
+              // We won't display tool_code and tool_response messages to the user
+              if (msg.role === 'tool_code' || msg.role === 'tool_response') {
+                return null; 
+              }
+              return (
                 <div
+                  key={index}
                   className={cn(
-                    "max-w-[75%] rounded-lg px-3 py-2 text-sm shadow",
-                    msg.role === 'user'
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-secondary text-secondary-foreground"
+                    "flex items-end gap-2",
+                    msg.role === 'user' ? "justify-end" : "justify-start"
                   )}
                 >
-                  {msg.content}
+                  {msg.role === 'assistant' && <Bot className="h-6 w-6 text-primary shrink-0 mb-1" />}
+                  <div
+                    className={cn(
+                      "max-w-[75%] rounded-lg px-3 py-2 text-sm shadow break-words",
+                      msg.role === 'user'
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-secondary text-secondary-foreground"
+                    )}
+                  >
+                    {msg.content}
+                  </div>
+                  {msg.role === 'user' && <User className="h-6 w-6 text-muted-foreground shrink-0 mb-1" />}
                 </div>
-                 {msg.role === 'user' && <User className="h-6 w-6 text-muted-foreground shrink-0 mb-1" />}
-              </div>
-            ))}
-            {isLoading && chatHistory.some(m => m.role === 'user') && ( // Show loader only if user has sent a message
+              );
+            })}
+            {isLoading && chatHistory.some(m => m.role === 'user') && (
                  <div className="flex items-end gap-2 justify-start">
                     <Bot className="h-6 w-6 text-primary shrink-0 mb-1" />
                     <div className="max-w-[75%] rounded-lg px-3 py-2 text-sm shadow bg-secondary text-secondary-foreground">
