@@ -1,3 +1,4 @@
+
 import type { FC } from 'react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -5,41 +6,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, CalendarDays, Tag } from 'lucide-react';
 import AnimatedScrollWrapper from '@/components/common/AnimatedScrollWrapper';
-
-const blogPosts = [
-  {
-    id: "1",
-    title: "The Future of Digital Transformation: Trends to Watch",
-    slug: "future-digital-transformation",
-    date: "October 26, 2023",
-    category: "Digital Transformation",
-    excerpt: "Explore the key trends shaping the future of digital transformation and how nexOS is leading the charge in innovation.",
-    image: "https://placehold.co/600x400.png",
-    aiHint: "futuristic city technology",
-  },
-  {
-    id: "2",
-    title: "nexOS Product Update: Enhanced AI Capabilities",
-    slug: "nexos-product-update-ai",
-    date: "November 5, 2023",
-    category: "Product Updates",
-    excerpt: "Discover the latest enhancements to nexOS, including more powerful AI tools for deeper insights and automation.",
-    image: "https://placehold.co/600x400.png",
-    aiHint: "artificial intelligence network",
-  },
-  {
-    id: "3",
-    title: "Maximizing ROI with nexOS: A Customer Success Story",
-    slug: "maximizing-roi-nexos",
-    date: "November 12, 2023",
-    category: "Case Studies",
-    excerpt: "Read how one of our clients leveraged nexOS to achieve a 200% ROI in just six months. Real results, real impact.",
-    image: "https://placehold.co/600x400.png",
-    aiHint: "business success graph",
-  },
-];
+import { blogPosts } from '@/data/blog'; // Import from shared data file
 
 const BlogPreviewSection: FC = () => {
+  const postsToPreview = blogPosts.slice(0, 3); // Show only first 3 posts
+
   return (
     <section id="blog" className="bg-gradient-to-b from-background to-primary/5">
       <div className="container mx-auto px-4 md:px-8">
@@ -53,7 +24,7 @@ const BlogPreviewSection: FC = () => {
         </AnimatedScrollWrapper>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {blogPosts.map((post, index) => (
+          {postsToPreview.map((post, index) => (
             <AnimatedScrollWrapper key={post.id} delay={`delay-${index * 100}`}>
               <Card className="h-full flex flex-col overflow-hidden shadow-lg hover:shadow-primary/20 transition-shadow duration-300 glass-card">
                 <Link href={`/blog/${post.slug}`} passHref>

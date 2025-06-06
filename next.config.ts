@@ -1,3 +1,4 @@
+
 import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
@@ -18,6 +19,7 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  output: 'export', // Added for static site generation if needed, remove if using server features extensively.
 };
 
 export default nextConfig;
