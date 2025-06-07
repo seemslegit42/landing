@@ -44,7 +44,7 @@ const HeroSection: FC = () => {
                   width={800}
                   height={600}
                   className="object-cover"
-                  data-ai-hint="futuristic technology interface"
+                  data-ai-hint="futuristic interface"
                   priority
                 />
               </CardContent>

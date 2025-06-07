@@ -17,7 +17,7 @@ const features = [
     title: "AI-Powered Insights",
     description: "Leverage cutting-edge AI to gain actionable insights from your data.",
     image: "https://placehold.co/600x400.png",
-    aiHint: "artificial intelligence brain",
+    aiHint: "AI brain",
   },
   {
     icon: <DollarSign className="h-10 w-10 text-primary mb-4" />,

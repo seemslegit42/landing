@@ -9,7 +9,7 @@ const testimonials = [
     name: "Sarah L.",
     role: "CTO, Innovatech",
     avatar: "https://placehold.co/100x100.png?text=SL",
-    aiHint: "professional woman",
+    aiHint: "woman portrait",
     quote: "nexOS has fundamentally changed how we approach digital transformation. The efficiency gains and cost savings are remarkable. Our ROI was visible within the first quarter!",
     stars: 5,
   },
@@ -17,7 +17,7 @@ const testimonials = [
     name: "John B.",
     role: "CEO, Future Solutions",
     avatar: "https://placehold.co/100x100.png?text=JB",
-    aiHint: "business man",
+    aiHint: "man portrait",
     quote: "The AI-powered insights from nexOS are a game-changer. We're making smarter decisions faster, and our team collaboration has never been better. Highly recommended!",
     stars: 5,
   },
@@ -25,7 +25,7 @@ const testimonials = [
     name: "Emily K.",
     role: "Head of Operations, Global Corp",
     avatar: "https://placehold.co/100x100.png?text=EK",
-    aiHint: "operations manager",
+    aiHint: "manager portrait",
     quote: "Migrating to nexOS was seamless. The platform is incredibly intuitive, and the support team is top-notch. We've seen a significant reduction in our operational overhead.",
     stars: 5,
   },
@@ -36,14 +36,14 @@ const caseStudies = [
         title: "Innovatech Achieves 300% ROI with nexOS",
         summary: "Learn how Innovatech leveraged nexOS to streamline operations, reduce costs, and triple their return on investment within six months.",
         image: "https://placehold.co/600x400.png",
-        aiHint: "business growth chart",
+        aiHint: "growth chart",
         link: "#"
     },
     {
         title: "Future Solutions Scales New Heights",
         summary: "Future Solutions utilized nexOS's scalable architecture to support rapid growth, enhancing their market competitiveness.",
         image: "https://placehold.co/600x400.png",
-        aiHint: "mountain peak success",
+        aiHint: "mountain peak",
         link: "#"
     }
 ]
