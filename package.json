@@ -3,13 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack -p 9002",
-    "genkit:dev": "genkit start -- tsx src/ai/dev.ts",
-    "genkit:watch": "genkit start -- tsx --watch src/ai/dev.ts",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "dev": "cd next-enterprise && next dev",
+    "genkit:dev": "cd next-enterprise && genkit start --tsx ai/dev.ts",
+    "genkit:watch": "cd next-enterprise && genkit start --tsx --watch ai/dev.ts",
+    "build": "cd next-enterprise && next build",
+    "start": "cd next-enterprise && next start",
+    "lint": "cd next-enterprise && next lint",
+    "typecheck": "cd next-enterprise && tsc --noEmit"
   },
   "dependencies": {
     "@genkit-ai/googleai": "^1.8.0",
